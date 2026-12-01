@@ -1,0 +1,25 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+  		<Provider Name="Microsoft-Windows-PowerShell" Guid="{a0c1853b-5c40-4b15-8766-3cf1c58f985a}" /> 
+  		<EventID>4104</EventID> 
+  		<Version>1</Version> 
+  		<Level>5</Level> 
+  		<Task>2</Task> 
+  		<Opcode>15</Opcode> 
+  		<Keywords>0x0</Keywords> 
+  		<TimeCreated SystemTime="2026-11-25T13:08:56.8192864Z" /> 
+  		<EventRecordID>799</EventRecordID> 
+  		<Correlation ActivityID="{98a26a01-7cdb-0000-0e32-a398db7cdd01}" /> 
+  		<Execution ProcessID="2128" ThreadID="1124" /> 
+  		<Channel>Microsoft-Windows-PowerShell/Operational</Channel> 
+  		<Computer>DESKTOP-0B050N1</Computer> 
+  		<Security UserID="S-1-5-21-1004927989-3598978840-695215490-1001" /> 
+  	</System>
+	<EventData>
+  		<Data Name="MessageNumber">1</Data> 
+  		<Data Name="MessageTotal">1</Data> 
+  		<Data Name="ScriptBlockText">Write-Output "Incident SOC-001 simulation started" Get-Date Get-Process | Select-Object -First 10 ProcessName, Id Resolve-DnsName example.com Test-NetConnection example.com -Port 443 Write-Output "Incident SOC-001 simulation completed"</Data> 
+  		<Data Name="ScriptBlockId">5a32135b-f626-4848-a380-85ee69da03e1</Data> 
+  		<Data Name="Path">C:\Users\SOCAnalyst\Desktop\IncidentLab\IncidentSimulation.ps1</Data> 
+  	</EventData>
+</Event>

@@ -1,0 +1,38 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+	<System>
+  		<Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" /> 
+  		<EventID>3</EventID> 
+  		<Version>5</Version> 
+  		<Level>4</Level> 
+  		<Task>3</Task> 
+  		<Opcode>0</Opcode> 
+  		<Keywords>0x8000000000000000</Keywords> 
+  		<TimeCreated SystemTime="2026-11-25T13:08:58.7303187Z" /> 
+  		<EventRecordID>16994</EventRecordID> 
+  		<Correlation /> 
+  		<Execution ProcessID="2816" ThreadID="4152" /> 
+  		<Channel>Microsoft-Windows-Sysmon/Operational</Channel> 
+  		<Computer>DESKTOP-0B050N1</Computer> 
+  		<Security UserID="S-1-5-18" /> 
+  	</System>
+	<EventData>
+  		<Data Name="RuleName">-</Data> 
+  		<Data Name="UtcTime">2026-11-25 13:08:57.543</Data> 
+  		<Data Name="ProcessGuid">{f0bad077-dde8-6b06-ab01-000000001000}</Data> 
+  		<Data Name="ProcessId">2128</Data> 
+  		<Data Name="Image">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data> 
+  		<Data Name="User">DESKTOP-0B050N1\SOCAnalyst</Data> 
+  		<Data Name="Protocol">tcp</Data> 
+  		<Data Name="Initiated">true</Data> 
+  		<Data Name="SourceIsIpv6">false</Data> 
+  		<Data Name="SourceIp">192.168.145.131</Data> 
+  		<Data Name="SourceHostname">DESKTOP-0B050N1.localdomain</Data> 
+  		<Data Name="SourcePort">49939</Data> 
+  		<Data Name="SourcePortName">-</Data> 
+  		<Data Name="DestinationIsIpv6">false</Data> 
+  		<Data Name="DestinationIp">172.66.147.243</Data> 
+  		<Data Name="DestinationHostname">-</Data> 
+  		<Data Name="DestinationPort">443</Data> 
+  		<Data Name="DestinationPortName">https</Data> 
+	</EventData>
+</Event>

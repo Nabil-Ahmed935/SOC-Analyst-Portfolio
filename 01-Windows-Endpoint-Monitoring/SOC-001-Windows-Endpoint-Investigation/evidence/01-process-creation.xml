@@ -1,0 +1,43 @@
+ <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+ 	<System>
+  		<Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" /> 
+  		<EventID>1</EventID> 
+  		<Version>5</Version> 
+  		<Level>4</Level> 
+  		<Task>1</Task> 
+  		<Opcode>0</Opcode> 
+  		<Keywords>0x8000000000000000</Keywords> 
+  		<TimeCreated SystemTime="2026-11-25T13:08:56.3521985Z" /> 
+  		<EventRecordID>16983</EventRecordID> 
+  		<Correlation /> 
+  		<Execution ProcessID="2816" ThreadID="5556" /> 
+  		<Channel>Microsoft-Windows-Sysmon/Operational</Channel> 
+  		<Computer>LAB-PC</Computer> 
+  		<Security UserID="S-1-5-18" /> 
+  	</System>
+  	<EventData>
+  		<Data Name="RuleName">-</Data> 
+  		<Data Name="UtcTime">2026-11-25 13:08:56.334</Data> 
+  		<Data Name="ProcessGuid">{f0bad077-dde8-6b06-ab01-000000001000}</Data> 
+  		<Data Name="ProcessId">2128</Data> 
+  		<Data Name="Image">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data> 
+  		<Data Name="FileVersion">10.0.19041.3996 (WinBuild.160101.0800)</Data> 
+  		<Data Name="Description">Windows PowerShell</Data> 
+  		<Data Name="Product">Microsoft® Windows® Operating System</Data> 
+  		<Data Name="Company">Microsoft Corporation</Data> 
+  		<Data Name="OriginalFileName">PowerShell.EXE</Data> 
+  		<Data Name="CommandLine">"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -NoExit -File "C:\Users\SOCAnalyst\Desktop\IncidentLab\IncidentSimulation.ps1"</Data> 
+  		<Data Name="CurrentDirectory">C:\Windows\System32\WindowsPowerShell\v1.0\</Data> 
+  		<Data Name="User">LAB-PC\SOCAnalyst</Data> 
+  		<Data Name="LogonGuid">{f0bad077-d9b5-6b06-9747-060000000000}</Data> 
+  		<Data Name="LogonId">0x64797</Data> 
+  		<Data Name="TerminalSessionId">1</Data> 
+  		<Data Name="IntegrityLevel">Medium</Data> 
+  		<Data Name="Hashes">SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3</Data> 
+  		<Data Name="ParentProcessGuid">{f0bad077-d9b7-6b06-9600-000000001000}</Data> 
+  		<Data Name="ParentProcessId">6164</Data> 
+  		<Data Name="ParentImage">C:\Windows\explorer.exe</Data> 
+  		<Data Name="ParentCommandLine">C:\Windows\Explorer.EXE</Data> 
+  		<Data Name="ParentUser">LAB-PC\SOCAnalyst</Data> 
+  	</EventData>
+  </Event>
