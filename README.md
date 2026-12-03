@@ -139,7 +139,7 @@ This section contains practical investigations and projects completed within my 
 
 | Project | Description | Status |
 |---|---|---|
-| SOC-001: Windows Endpoint Investigation | Simulated suspicious PowerShell execution and investigated endpoint telemetry using Sysmon and Windows Event Viewer. | In progress |
+| Windows Endpoint Investigation | Simulated suspicious PowerShell execution and investigated endpoint telemetry using Sysmon and Windows Event Viewer. | Completed |
 | Windows Authentication Investigation | Investigating successful and failed login attempts using Windows Security Logs. | Planned |
 | Wazuh SIEM Deployment | Deploying Wazuh to collect endpoint telemetry, generate security alerts and investigate suspicious activity. | Planned |
 | Endpoint Threat Investigation | Investigating endpoint detections and suspicious activity using Microsoft Defender. | Planned |
