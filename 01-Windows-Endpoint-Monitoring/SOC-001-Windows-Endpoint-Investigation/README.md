@@ -176,3 +176,16 @@ This project was a controlled simulation and did not involve:
 - Command-and-control infrastructure.
 
 The results demonstrate investigation techniques rather than a confirmed security incident.
+
+## 10. Supporting Evidence
+
+The following screenshots and sanitised XML event logs support the findings documented in this investigation.
+
+| Event | Screenshot | Event Log |
+|---|---|---|
+| Sysmon Event ID 1 – Process Creation | [Screenshot](screenshots/01-process-creation.png) | [XML](evidence/01-process-creation.xml) |
+| PowerShell Event ID 4104 – Script Execution | [Screenshot](screenshots/02-powershell-execution.png) | [XML](evidence/02-powershell-execution.xml) |
+| Sysmon Event ID 22 – DNS Query | [Screenshot](screenshots/03-dns-query.png) | [XML](evidence/03-dns-query.xml) |
+| Sysmon Event ID 3 – Network Connection | [Screenshot](screenshots/04-network-connection.png) | [XML](evidence/04-network-connection.xml) |
+
+The original EVTX files are retained privately as unmodified evidence. Sanitised XML copies are provided for public review.
