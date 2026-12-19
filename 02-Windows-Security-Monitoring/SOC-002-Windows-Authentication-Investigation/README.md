@@ -2,199 +2,238 @@
 
 ## 1. Project Overview
 
-This project focuses on investigating suspicious Windows authentication activity using Windows Security Logs and the Wazuh Security Information and Event Management (SIEM) platform.
+This project involved deploying Wazuh SIEM and investigating suspicious Windows authentication activity within a controlled home lab environment.
 
-The investigation simulates a potential account compromise scenario involving repeated failed login attempts followed by a successful authentication.
+The investigation simulated repeated remote authentication failures followed by a successful network logon, representing a potential account compromise scenario.
 
-Windows Security Auditing will record the authentication activity, while Wazuh will collect the endpoint logs, evaluate security events and generate alerts based on configured detection rules.
+The objective was to investigate security alerts, correlate authentication events, assess potential security risks and evaluate SIEM detection logic from an L1 SOC Analyst perspective.
 
-The objective is to investigate the activity from an L1 SOC Analyst perspective, correlate authentication events, assess suspicious behaviour and document the findings.
-
-**Project Type:** Blue Team / SOC Investigation  
-**Operating System:** Windows 10  
-**Virtualisation:** VMware Workstation  
-**Endpoint Monitoring:** Windows Security Auditing  
-**SIEM Platform:** Wazuh  
-**Log Analysis:** Windows Event Viewer and Wazuh Dashboard
-
-## 2. Incident Scenario
-
-A fictional employee's Windows account experiences multiple failed authentication attempts followed by a successful login.
-
-The activity raises concerns about a possible unauthorised access attempt.
-
-As an L1 SOC Analyst, the task is to investigate the activity and establish:
-
-- Which account was targeted?
-- How many failed authentication attempts occurred?
-- Where did the authentication attempts originate?
-- Was a successful login recorded afterwards?
-- Was the successful authentication expected?
-- Does the activity indicate potentially unauthorised access?
-- What actions should be taken if the activity is considered suspicious?
-
-All authentication activity will be generated within a controlled virtualised lab environment. No real accounts or production systems will be targeted.
-
-## 3. Lab Environment
+## 2. Lab Environment
 
 | Component | Configuration |
 |---|---|
-| Host Operating System | Windows 11 |
+| Host OS | Windows 11 |
 | Virtualisation | VMware Workstation |
-| Endpoint Operating System | Windows 10 |
-| Authentication Monitoring | Windows Security Auditing |
-| Endpoint Log Source | Windows Security Logs |
+| Monitored Endpoint | Windows 10 |
+| SIEM Server | Ubuntu Server |
 | SIEM Platform | Wazuh |
-| Log Analysis | Windows Event Viewer and Wazuh Dashboard |
-| Scripting | PowerShell |
+| Agent Name | LAB-PC |
+| Endpoint IP | 192.168.145.131 |
+| Ubuntu Server IP | 192.168.145.133 |
+| Authentication Protocol | SMB |
 
-A separate Wazuh server will be deployed within the home lab and connected to the Windows endpoint using the Wazuh agent.
+## 3. Tools and Technologies
 
-## 4. Tools and Technologies
-
-### Windows Endpoint
-
-- Windows Security Auditing
+- Wazuh SIEM
 - Windows Event Viewer
+- Windows Security Auditing
+- Ubuntu Server
 - PowerShell
-- Wazuh Agent
+- SMBclient
+- Windows Defender Firewall
 
-### SIEM Platform
+## 4. Environment Configuration
 
-- Wazuh Manager
-- Wazuh Dashboard
-- Wazuh Agent
+Wazuh was deployed on Ubuntu Server, and a Wazuh agent was installed on the Windows endpoint to enable centralised security monitoring.
 
-These components will be used to collect, analyse and investigate Windows authentication events centrally.
+Windows Security Auditing was verified to ensure successful and failed authentication events were recorded.
 
-## 5. Relevant Windows Security Events
+A restricted inbound firewall rule was configured to permit SMB connections from the Ubuntu server to the Windows endpoint.
 
-The investigation will focus on the following Windows Security Event IDs:
+## 5. Investigation Scenario
 
-| Event ID | Description |
-|---|---|
-| 4624 | Successful account logon |
-| 4625 | Failed account logon |
-| 4740 | User account locked out |
-| 4634 | Account logged off |
-| 4648 | Logon attempted using explicit credentials |
+A simulated employee workstation experienced multiple failed remote authentication attempts followed by a successful network logon.
 
-Additional event fields, including Logon Type, account information, source network address and workstation name, will be examined where available.
+The investigation focused on establishing:
+
+- The affected user account.
+- The source of the authentication attempts.
+- The frequency and sequence of authentication failures.
+- Whether authentication was ultimately successful.
+- Whether Wazuh generated a correlation alert.
+- Whether the activity would warrant escalation in a real SOC environment.
 
 ## 6. Investigation Methodology
 
-The investigation will follow a structured SOC workflow.
+### 6.1 Local Authentication Baseline
 
-### 6.1 Environment Preparation
+Local authentication activity was investigated to establish a baseline and verify that Windows Security Events were reaching Wazuh.
 
-- Configure Windows Security Auditing.
-- Verify that successful and failed authentication events are being recorded.
-- Deploy and configure Wazuh.
-- Install and connect the Wazuh agent to the Windows endpoint.
-- Verify that Windows Security Logs are being collected by Wazuh.
+| Field | Observation |
+|---|---|
+| Failed Logon Event ID | 4625 |
+| Successful Logon Event ID | 4624 |
+| Logon Type | 2 |
+| Source IP | 127.0.0.1 |
+| Failure Rule ID | 60122 |
+| Failure Rule Level | 5 |
 
-### 6.2 Incident Simulation
+The activity was consistent with a legitimate user entering an incorrect password before successfully authenticating.
 
-Recreate the authentication scenario within the controlled lab:
+### 6.2 Remote Authentication Baseline
 
-- Generate multiple failed authentication attempts against a designated lab account.
-- Simulate a subsequent successful authentication.
-- Record the relevant timestamps and authentication details.
-- Verify that the generated activity appears in Windows Security Logs.
+A legitimate SMB authentication was performed from the Ubuntu server to the Windows endpoint.
 
-### 6.3 Windows Authentication Investigation
+The resulting authentication activity demonstrated the difference between interactive and network logons.
 
-Use Windows Event Viewer to examine:
+| Field | Observation |
+|---|---|
+| Event ID | 4624 |
+| Logon Type | 3 |
+| Source IP | 192.168.145.133 |
+| Authentication Method | SMB |
 
-- Event ID 4625 for failed authentication attempts.
-- Event ID 4624 for successful authentication.
-- Event ID 4740 for account lockouts, if generated.
-- Logon Types and authentication details.
-- Source IP addresses and workstation information where available.
+Remote authentication alone was not considered evidence of malicious activity.
 
-Correlate the events to reconstruct the authentication timeline.
+### 6.3 Suspicious Authentication Simulation
 
-### 6.4 SIEM Monitoring and Alert Investigation
+Multiple unsuccessful SMB authentication attempts were generated within the controlled lab, followed by successful authentication.
 
-Use Wazuh to investigate the same authentication activity.
+The resulting alerts were investigated using Wazuh.
 
-Tasks include:
+| Field | Observation |
+|---|---|
+| Target Account | SOCAnalyst |
+| Source IP | 192.168.145.133 |
+| Logon Type | 3 |
+| Failed Attempts | 6 |
+| Failure Substatus | 0xc000006a |
+| Failure Rule ID | 60122 |
+| Failure Rule Level | 5 |
+| Successful Authentication | Yes |
+| Success Alert Rule ID | 92657 |
+| Success Alert Rule Level | 6 |
 
-- Verify that Windows Security Events are reaching Wazuh.
-- Examine the collected authentication events.
-- Identify alerts generated by existing Wazuh detection rules.
-- Investigate the alert details, severity and associated event data.
-- Configure or validate detection rules for repeated failed authentication attempts where necessary.
-- Examine whether a subsequent successful login can be correlated with the earlier failures.
-- Assess false positives and identify any limitations in the detection logic.
+The failure substatus indicated an incorrect password.
 
-The investigation will distinguish between raw log events, SIEM alerts and confirmed security incidents.
+The repeated authentication failures originated from the same source IP and were followed by a successful network logon.
 
-### 6.5 Incident Assessment and Escalation
+## 7. Investigation Timeline
 
-Assess the collected evidence to determine:
+Date: 11 December 2026
 
-- Whether the authentication activity was expected.
-- Whether there are indicators of potentially unauthorised access.
-- Whether the successful login warrants further investigation.
-- Whether the activity meets the organisation's escalation criteria.
-- What additional investigation or containment actions may be appropriate.
+| Alert Timestamp | Activity | Rule ID | Rule Level |
+|---|---|---|---|
+| 14:45:16.773 | Failed authentication | 60122 | 5 |
+| 14:45:37.027 | Failed authentication | 60122 | 5 |
+| 14:45:41.000 | Failed authentication | 60122 | 5 |
+| 14:45:47.872 | Failed authentication | 60122 | 5 |
+| 14:45:51.885 | Failed authentication | 60122 | 5 |
+| 14:45:58.946 | Failed authentication | 60122 | 5 |
+| 14:46:07.660 | Successful remote authentication | 92657 | 6 |
 
-Document the findings and recommend escalation to L2 or the incident response team where justified.
+The complete sequence lasted approximately 51 seconds, based on the exported Wazuh alert timestamps.
 
-## 7. Investigation Findings
+## 8. Detection Rule Analysis
 
-To be completed following the investigation.
+Although Wazuh generated individual authentication failure alerts, no higher-severity alert correlating the six repeated failures was observed.
 
-This section will document:
+The built-in Wazuh correlation rule was examined to understand this behaviour.
 
-- Observed authentication activity.
-- Relevant Windows Security Events.
-- Wazuh alerts and detection results.
-- Correlated event timelines.
-- Investigation findings and supporting evidence.
+### Rule 60204 — Multiple Windows Logon Failures
 
-## 8. Conclusion
+| Detection Condition | Configured Value |
+|---|---|
+| Rule ID | 60204 |
+| Rule Level | 10 |
+| Frequency Threshold | 8 |
+| Timeframe | 240 seconds |
+| Matching Condition | Same source IP address |
+| Rule Group | authentication_failed |
 
-To be completed following the investigation.
+The simulation generated six failed authentication attempts, which was below the configured threshold of eight.
 
-The conclusion will summarise the authentication activity, assess the potential security impact and document the recommended response actions.
+This provided a likely explanation for why the correlation rule did not trigger.
 
-## 9. Skills Demonstrated
+No detection rules were modified during the investigation.
 
-- Windows Security Auditing.
-- Windows authentication monitoring.
-- Windows Security Event Log analysis.
+### Detection Tuning Considerations
+
+Lowering the detection threshold could identify suspicious authentication patterns earlier but could also increase unnecessary alerts caused by legitimate user behaviour.
+
+Detection thresholds should be evaluated against normal organisational activity before modifications are introduced.
+
+## 9. Alert Assessment
+
+Wazuh Rule 92657 flagged the successful remote authentication as potentially associated with pass-the-hash or RDP activity.
+
+However, the controlled simulation used SMB authentication with a password rather than RDP or pass-the-hash.
+
+The alert therefore did not establish that either attack technique had occurred.
+
+This demonstrated the importance of validating detection results against actual evidence rather than relying solely on alert descriptions.
+
+## 10. Incident Assessment and Recommended Response
+
+In a real enterprise environment, repeated authentication failures followed by a successful network logon could indicate attempted password guessing and potential unauthorised account access.
+
+The activity would warrant further investigation.
+
+Recommended investigation and response actions include:
+
+- Verify whether the source device is recognised and authorised.
+- Confirm whether the authentication activity was expected.
+- Review additional authentication activity involving the affected account.
+- Investigate endpoint activity following the successful logon.
+- Assess whether other accounts or systems were affected.
+- Document findings and escalate according to organisational procedures if unauthorised access is suspected.
+
+## 11. Conclusion
+
+The investigation successfully demonstrated centralised Windows authentication monitoring and security alert analysis using Wazuh.
+
+Authentication events were correlated to reconstruct a sequence of repeated remote logon failures followed by successful authentication.
+
+The investigation also identified a likely explanation for the missing correlation alert by examining the configured Wazuh detection threshold.
+
+Although the observed authentication pattern would warrant investigation in a real environment, the activity was authorised and deliberately generated within the home lab.
+
+No actual account compromise was established.
+
+## 12. Skills Demonstrated
+
 - Wazuh SIEM deployment and configuration.
-- Centralised log collection.
-- Security alert investigation and triage.
+- Windows endpoint integration.
+- Centralised security log collection.
+- Windows authentication monitoring.
+- SIEM alert investigation and triage.
 - Authentication event correlation.
-- SIEM detection rules.
+- Detection rule and threshold analysis.
 - False positive assessment.
-- Incident investigation and escalation.
-- Technical documentation.
+- Incident assessment and escalation.
+- Evidence collection and technical documentation.
 
-## 10. Supporting Evidence
+## 13. Supporting Evidence
 
-Supporting evidence will be added throughout the investigation.
+### Screenshots
 
-**Screenshots:**
-- Windows Security Event Viewer findings.
-- Wazuh agent connection and monitoring status.
-- Wazuh authentication event records.
-- Wazuh security alerts and investigation findings.
+| Evidence | Screenshot |
+|---|---|
+| Wazuh agent status | [View](screenshots/01-agent-status.png) |
+| Local authentication failure | [View](screenshots/02-local-authentication-failure.png) |
+| Remote authentication baseline | [View](screenshots/03-remote-authentication-baseline.png) |
+| Repeated network logon failures | [View](screenshots/04-repeated-network-logon-failures.png) |
+| Network logon failure details | [View](screenshots/05-network-logon-failure-details.png) |
+| Successful network logon | [View](screenshots/06-successful-network-logon.png) |
+| Wazuh correlation rule | [View](screenshots/07-correlation-rule.png) |
+| Detection threshold | [View](screenshots/08-detection-threshold.png) |
 
-**Evidence:**
-- Sanitised Windows Security Event XML logs.
-- Relevant Wazuh alert and event data.
-- Supporting investigation artefacts.
+### Event Evidence
 
-## 11. Limitations
+| Evidence | File |
+|---|---|
+| Local authentication failure | [JSON](evidence/01-local-authentication-failure.json) |
+| Remote authentication baseline | [JSON](evidence/02-remote-authentication-baseline.json) |
+| Network logon failure | [JSON](evidence/03-network-logon-failure.json) |
+| Successful network logon | [JSON](evidence/04-successful-network-logon.json) |
+| Authentication timeline | [CSV](evidence/05-authentication-timeline.csv) |
+| Correlation rule and threshold | [XML](evidence/06-correlation-rule.xml) |
 
-This project uses controlled authentication simulations within a virtualised lab environment.
+## 14. Limitations
 
-The investigation does not represent an actual account compromise or real-world security incident.
-
-Detection results will depend on the configured Wazuh rules and the available event data. A missing alert does not necessarily mean that suspicious activity did not occur.
-
-All conclusions will be based on the evidence collected during the investigation.
+- The investigation was conducted within a controlled virtualised home lab.
+- The authentication activity was intentionally generated.
+- No actual account compromise occurred.
+- The correlation rule's configured threshold was examined but was not experimentally validated by meeting all its detection conditions.
+- The investigation did not establish any malicious post-authentication activity.
+- The absence of a correlation alert does not necessarily indicate that activity is benign.
