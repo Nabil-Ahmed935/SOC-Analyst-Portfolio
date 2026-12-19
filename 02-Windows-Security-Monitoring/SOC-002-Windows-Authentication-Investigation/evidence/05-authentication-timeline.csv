@@ -1,0 +1,8 @@
+timestamp,agent.name,rule.description,rule.level,rule.id,data.audit.id,GeoLocation.country_code3
+"Dec 11, 2026 @ 14:46:07.660",LAB-PC,"Successful Remote Logon Detected - User:\SOCAnalyst - NTLM authentication, possible pass-the-hash attack - Possible RDP connection. Verify that WAZUH-SERVER is allowed to perform RDP connections",6,92657,,
+"Dec 11, 2026 @ 14:45:58.946",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
+"Dec 11, 2026 @ 14:45:51.885",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
+"Dec 11, 2026 @ 14:45:47.872",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
+"Dec 11, 2026 @ 14:45:41.000",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
+"Dec 11, 2026 @ 14:45:37.027",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
+"Dec 11, 2026 @ 14:45:16.773",LAB-PC,Logon Failure - Unknown user or bad password,5,60122,,
