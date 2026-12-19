@@ -2,114 +2,190 @@
 
 Welcome to my SOC Analyst Portfolio.
 
-This repository documents my journey towards becoming a Security Operations Centre (SOC) Analyst. It contains practical cybersecurity projects, security investigations and technical exercises completed within my personal home lab.
+I am a Computer Science graduate from the University of Westminster, developing practical cybersecurity knowledge and investigation skills with the goal of pursuing a career in Security Operations.
 
-My primary goal is to develop the foundational technical knowledge and practical investigation skills required for an entry-level SOC Analyst position.
+This repository documents my hands-on cybersecurity projects, controlled attack simulations, security investigations and technical exercises conducted within my personal home lab.
 
-I focus on understanding how security tools are used in real-world environments to monitor systems, detect suspicious activity, investigate alerts and respond to potential security incidents.
+The primary focus is understanding how SOC analysts monitor systems, detect suspicious behaviour, investigate security alerts, correlate evidence and respond to potential security incidents.
 
 ## Objectives
 
-- Develop practical Windows endpoint and security monitoring skills.
-- Understand how to investigate suspicious processes and system activity.
-- Learn how SIEM platforms collect, analyse and correlate security logs.
-- Develop foundational network monitoring and traffic analysis skills.
-- Understand threat intelligence and indicators of compromise.
-- Practise security alert investigation, triage and escalation.
-- Develop basic scripting and automation skills.
-- Build practical projects that demonstrate my understanding of SOC operations.
+- Develop practical endpoint and Windows security monitoring skills.
+- Investigate suspicious processes, authentication activity and network communications.
+- Understand how SIEM platforms collect, analyse and correlate security events.
+- Investigate security alerts and distinguish suspicious activity from legitimate behaviour.
+- Develop foundational network traffic analysis and threat intelligence skills.
+- Understand common attacker techniques through controlled attack simulations.
+- Practise incident triage, evidence collection, documentation and escalation.
+- Develop basic security scripting and automation skills.
 
-## Technical Skills & Tools
+## Learning Roadmap
 
-The following tools and technologies form my learning roadmap. Some are already being used in projects, while others will be introduced as my knowledge develops.
+The portfolio is organised into eight learning areas focused on the foundational skills required for an entry-level SOC Analyst.
 
 ### 01. Windows Endpoint Monitoring
 
-**Tools:**
+**Status:** Completed
+
+**Tools and technologies:**
 - Sysmon
 - Windows Event Viewer
-- PowerShell
-- Microsoft Defender
+- PowerShell Script Block Logging
+- Microsoft Defender Antivirus
+
+**Project:**
+- SOC-001 — Windows Endpoint Investigation
 
 **Areas of focus:**
 - Process creation and parent-child relationships.
 - Suspicious command-line and PowerShell execution.
-- DNS queries and network connections.
+- DNS queries and outbound network connections.
 - File activity and endpoint telemetry.
+- Correlating Windows security events.
 - Investigating potentially suspicious endpoint behaviour.
+
+**Practical investigation:**
+
+Simulated suspicious attachment-related PowerShell execution using a harmless script and investigated the resulting endpoint telemetry to reconstruct the execution sequence and assess potential security risks.
 
 ### 02. Windows Security Monitoring
 
-**Tools:**
+**Status:** Completed
+
+**Tools and technologies:**
 - Windows Event Viewer
-- Windows Security Logs
+- Windows Security Auditing
+- Wazuh SIEM
+- Ubuntu Server
+- SMBclient
 - PowerShell
+
+**Project:**
+- SOC-002 — Windows Authentication Monitoring & SIEM Investigation
 
 **Areas of focus:**
 - Successful and failed authentication attempts.
-- Windows Security Event IDs.
-- Account activity and login monitoring.
-- Identifying suspicious authentication behaviour.
-- Understanding Windows security events.
+- Windows Security Event IDs and Logon Types.
+- Local and remote authentication monitoring.
+- SIEM deployment and endpoint integration.
+- Authentication event correlation.
+- Alert severity and incident assessment.
+- Detection rule and threshold analysis.
+- False positive assessment and alert fatigue.
+
+**Practical investigation:**
+
+Deployed Wazuh SIEM and simulated suspicious remote authentication activity involving repeated failed network logons followed by successful authentication.
+
+Investigated the resulting security alerts, reconstructed the authentication timeline and examined Wazuh correlation rules to understand the detection outcome.
 
 ### 03. SIEM and Log Analysis
 
-**Tools:**
+**Status:** Planned
+
+**Tools and technologies:**
 - Wazuh
-- Splunk
+- Splunk (additional SIEM experience)
+- Sysmon
+- PowerShell Logging
 
 **Areas of focus:**
-- Centralised log collection and monitoring.
-- SIEM deployment and configuration.
-- Security alert generation and investigation.
-- Log searching and correlation.
-- Alert triage and false positive identification.
-- Understanding SIEM detection rules.
+- Centralised security monitoring.
+- SIEM searching and querying.
+- Security alert investigation and triage.
+- Correlating events across multiple log sources.
+- Identifying false positives and detection limitations.
+- Understanding and validating detection rules.
+- Investigating common attacker behaviours.
+
+**Planned practical investigation:**
+
+Investigate security alerts generated by controlled attack emulation involving suspicious endpoint behaviour.
+
+Use SIEM searches to examine related security events, reconstruct an incident timeline, assess the legitimacy of the activity and recommend appropriate response actions.
+
+Recorded security datasets may also be used to practise investigating unfamiliar alerts independently.
 
 ### 04. Network Traffic Analysis
 
-**Tools:**
+**Status:** Planned
+
+**Tools and technologies:**
 - Wireshark
 - Nmap
 
 **Areas of focus:**
 - TCP/IP and common network protocols.
-- DNS, HTTP and HTTPS traffic.
+- DNS, HTTP and HTTPS communications.
 - Packet capture and analysis.
 - Host discovery and port scanning.
-- Identifying unusual network activity.
+- Identifying suspicious network activity.
+- Investigating source and destination IP addresses.
+- Analysing network-based indicators of compromise.
+
+**Planned practical investigation:**
+
+Simulate network reconnaissance and unusual network communications within a controlled lab environment.
+
+Capture and analyse network traffic to identify suspicious activity, determine affected systems and reconstruct relevant network communications.
+
+Recorded packet captures may also be used to investigate unfamiliar network security scenarios.
 
 ### 05. Threat Intelligence
 
-**Tools:**
+**Status:** Planned
+
+**Tools and technologies:**
 - VirusTotal
+- MITRE ATT&CK
 
 **Areas of focus:**
-- Investigating suspicious IP addresses and domains.
+- Investigating suspicious IP addresses, domains and URLs.
 - Analysing file hashes.
 - Understanding indicators of compromise (IOCs).
 - Assessing threat intelligence findings.
-- Supporting investigations with external intelligence.
+- Understanding common attacker tactics and techniques.
+- Supporting security investigations through external intelligence.
+
+**Planned practical investigation:**
+
+Investigate indicators associated with a simulated or previously recorded security incident.
+
+Use threat intelligence resources to assess indicator reputation, identify relevant attacker behaviours and determine whether the available evidence supports further investigation or escalation.
 
 ### 06. Incident Response
 
+**Status:** Planned
+
 **Tools and technologies:**
 - Wazuh
-- Microsoft Defender
+- Microsoft Defender Antivirus
 - Sysmon
 - Windows Event Viewer
+- EICAR antivirus test file
+- Selected attack emulation tools
 
 **Areas of focus:**
-- Security alert triage.
-- Investigating suspicious activity.
-- Gathering and correlating evidence.
-- Assessing potential impact and severity.
-- Documenting investigation findings.
-- Understanding incident escalation and response procedures.
+- Malware and endpoint threat detection.
+- Security alert triage and incident prioritisation.
+- Evidence collection and event correlation.
+- Incident timeline reconstruction.
+- Identifying affected accounts and systems.
+- Assessing potential impact and scope.
+- Containment and remediation fundamentals.
+- Incident documentation and escalation.
+
+**Planned practical investigation:**
+
+Investigate a simulated endpoint security incident involving malware detection and suspicious system activity.
+
+Use harmless test files, selected attack emulation techniques or recorded attack evidence to investigate security alerts, assess potential compromise and recommend appropriate containment and remediation actions.
 
 ### 07. Vulnerability Management
 
-**Tools:**
+**Status:** Planned
+
+**Tools and technologies:**
 - Nmap
 - Nessus or Greenbone OpenVAS
 
@@ -119,78 +195,120 @@ The following tools and technologies form my learning roadmap. Some are already 
 - Identifying outdated or vulnerable services.
 - Understanding CVEs and CVSS scores.
 - Assessing vulnerability severity and risk.
+- Prioritising vulnerabilities.
 - Documenting findings and remediation recommendations.
 
+**Planned practical assessment:**
+
+Conduct a vulnerability assessment against systems within a controlled lab environment.
+
+Identify potentially vulnerable services, evaluate vulnerability severity, prioritise findings and recommend appropriate remediation measures.
+
 ### 08. Security Automation and Scripting
+
+**Status:** Planned
 
 **Languages:**
 - Python
 - PowerShell
 
 **Areas of focus:**
-- Basic log analysis and processing.
+- Security log processing and analysis.
+- Extracting indicators of compromise.
 - Automating repetitive investigation tasks.
-- Extracting security indicators.
+- Processing structured JSON and CSV security data.
 - Developing simple security utilities.
+- Improving investigation efficiency through automation.
+
+**Planned practical project:**
+
+Develop scripts that support common SOC investigation tasks, including processing security logs, extracting relevant indicators and summarising authentication activity.
 
 ## Projects
 
-This section contains practical investigations and projects completed within my home lab.
+| ID | Project | Description | Status |
+|---|---|---|---|
+| SOC-001 | [Windows Endpoint Investigation](./01-Windows-Endpoint-Monitoring/SOC-001-Windows-Endpoint-Investigation/) | Investigated simulated suspicious PowerShell execution using Windows endpoint telemetry. | Completed |
+| SOC-002 | [Windows Authentication Monitoring & SIEM Investigation](./02-Windows-Security-Monitoring/SOC-002-Windows-Authentication-Investigation/) | Deployed Wazuh, investigated suspicious remote authentication activity and analysed SIEM correlation rules. | Completed |
+| — | SIEM and Security Alert Investigation | Investigate simulated attacker behaviour using SIEM alerts, log searches and event correlation. | Planned |
+| — | Network Traffic Investigation | Investigate network reconnaissance and suspicious network communications using packet analysis. | Planned |
+| — | Threat Intelligence Investigation | Analyse suspicious indicators and assess their relevance to a security incident. | Planned |
+| — | Incident Response Investigation | Investigate simulated malware detections and endpoint compromise scenarios. | Planned |
+| — | Vulnerability Assessment | Identify, assess and prioritise vulnerabilities within a controlled lab environment. | Planned |
+| — | Security Automation | Develop scripts to automate repetitive security monitoring and investigation tasks. | Planned |
 
-| Project | Description | Status |
-|---|---|---|
-| Windows Endpoint Investigation | Simulated suspicious PowerShell execution and investigated endpoint telemetry using Sysmon and Windows Event Viewer. | Completed |
-| Windows Authentication Investigation | Investigating successful and failed login attempts using Windows Security Logs. | Planned |
-| Wazuh SIEM Deployment | Deploying Wazuh to collect endpoint telemetry, generate security alerts and investigate suspicious activity. | Planned |
-| Endpoint Threat Investigation | Investigating endpoint detections and suspicious activity using Microsoft Defender. | Planned |
-| Network Traffic Investigation | Capturing and analysing network traffic using Wireshark. | Planned |
-| Network Discovery and Scanning | Using Nmap to identify hosts, open ports and services within a controlled lab network. | Planned |
-| Threat Intelligence Investigation | Investigating suspicious IP addresses, domains and file hashes using VirusTotal. | Planned |
-| Vulnerability Assessment | Scanning a controlled lab environment and documenting identified vulnerabilities and remediation recommendations. | Planned |
-| Security Automation | Developing basic Python and PowerShell scripts to assist with security investigations. | Planned |
+Project statuses will be updated as investigations are completed and documented.
 
-Project statuses will be updated as work progresses.
+Additional investigations may be introduced within the existing learning areas.
 
 ## Home Lab Environment
 
-My home lab provides an isolated environment for practising security monitoring, investigation and detection techniques.
+My home lab provides a controlled virtualised environment for practising defensive security monitoring, attack simulation and incident investigation.
 
-**Environment:**
-- Host Operating System: Windows 11
-- Virtualisation: VMware Workstation
-- Virtual Machine: Windows 10
-- Endpoint Monitoring: Sysmon
-- Log Analysis: Windows Event Viewer
-- Scripting: PowerShell and Python
+### Host System
 
-Additional tools and virtual machines will be introduced as future projects require them.
+- Windows 11
+- VMware Workstation
 
-All security testing and attack simulations are conducted within controlled lab environments.
+### Windows Endpoint
 
-## Learning Roadmap
+- Windows 10
+- Windows Security Auditing
+- Windows Event Viewer
+- Sysmon
+- PowerShell Script Block Logging
+- Microsoft Defender Antivirus
+- Wazuh Agent
 
-My learning progression focuses on developing the foundational skills expected of an entry-level SOC Analyst.
+### SIEM Server
 
-1. Windows Endpoint Monitoring
-2. Windows Security Monitoring
-3. SIEM Deployment and Log Analysis
-4. Endpoint Threat Detection
-5. Network Traffic Analysis
-6. Threat Intelligence
-7. Incident Investigation and Response
-8. Vulnerability Management
-9. Security Automation and Scripting
+- Ubuntu Server
+- Wazuh Manager
+- Wazuh Indexer
+- Wazuh Dashboard
 
-The roadmap will evolve as I gain experience and identify additional areas worth exploring.
+Additional tools and technologies will be introduced as future investigations require them.
+
+## Investigation Methodology
+
+Where applicable, security investigations follow a structured SOC workflow:
+
+1. Prepare the lab environment and verify security monitoring.
+2. Generate controlled attack simulations or obtain recorded security evidence.
+3. Identify security alerts and relevant events.
+4. Investigate affected systems, accounts and processes.
+5. Correlate evidence and reconstruct the incident timeline.
+6. Assess the legitimacy, severity and potential impact of the activity.
+7. Recommend appropriate investigation, response or escalation actions.
+8. Document findings, supporting evidence and investigation limitations.
+
+## Evidence and Documentation
+
+Completed projects include investigation reports and relevant supporting evidence, where applicable:
+
+- Security event logs.
+- SIEM alert data.
+- Screenshots.
+- Incident timelines.
+- Detection rule analysis.
+- Investigation findings.
+- Recommended response actions.
+- Limitations and learning outcomes.
 
 ## Disclaimer
 
-All projects and simulations are conducted for educational purposes within controlled lab environments.
+All practical security testing and attack simulations are conducted for educational purposes within controlled and authorised lab environments.
 
-Simulated activity uses harmless scripts and test data. Projects will clearly distinguish between simulated attacks, suspicious activity and confirmed malicious behaviour.
+Simulations use harmless test artefacts, carefully selected attack emulation techniques or recorded security evidence.
 
-This repository represents my personal learning and practical experience. Tools and technologies listed as learning objectives should not be interpreted as professional experience.
+Projects distinguish between simulated attacks, suspicious behaviour and confirmed malicious activity.
+
+This portfolio represents personal learning and practical home lab experience rather than professional SOC employment. Planned tools and technologies should not be interpreted as existing practical experience.
 
 ## Author
 
-Computer Science graduate developing practical cybersecurity skills with the goal of pursuing a career in Security Operations and Cybersecurity.
+Nabil Ahmed
+
+BSc Computer Science (2:1) — University of Westminster
+
+Aspiring SOC Analyst developing practical skills in security monitoring, threat detection, incident investigation and defensive cybersecurity.
